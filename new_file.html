@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>可以成为我的恋人吗</title>
+		
+		<style>
+			/* 容器基础样式 */
+			#container {
+				display: inline-block;
+				transition: all 0.3s ease;
+				/* 容器尺寸变化的过渡效果 */
+				margin: 10px;
+				overflow: visible;
+				width: initial;
+				height: initial;
+			}
+
+			/* 目标按钮样式 */
+			#targetBtn {
+				padding: 10px 20px;
+				font-size: 16px;
+				transition: transform 0.3s ease;
+				transform-origin: center;
+				/* 缩放从左上角开始 */
+			}
+
+			.qq {
+				margin: auto;
+				text-align: center;
+				height: 100%;
+				width: 100%;
+				position: fixed;
+				top: 30%;
+			}
+
+			.by {
+				padding: 8px 20px;
+				font-size: 16px;
+				background-color: cornflowerblue;
+				border: none;
+				color: #fff;
+				border-radius: 5px;
+				margin-right: 20px;
+
+			}
+
+			.ky {
+				padding: 8px 20px;
+				font-size: 16px;
+				border: none;
+				color: #fff;
+				background-color: orangered;
+				border-radius: 5px;
+			}
+
+			body {
+				background-color: #ffdae2;
+			}
+
+			#targetElement {
+				width: 100%;
+				
+			}
+			#ee{
+				display: none;
+				text-align: center;
+				margin-top: 300px;
+				
+			}#ww{
+				display: block;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="qq">
+			<div id="ww">
+				<img id="sr" src="./img/微信图片_20250226220426.png" alt=""  width="200px" height="200px"/>
+				<h1 id="targetElement">可以成为我的恋人吗</h1>
+				<div>
+					<button id="triggerBtn" class="by">不要</button>
+					<div id="container">
+						<button id="targetBtn" class="ky">可以</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="ee">
+				<h1 id="targetElemenp"><img src="img/微信图片_20250226215826.png" alt="" srcset="" /></h1>
+				<h1><img src="./img/微信图片_20250226215610.png" alt="" width="500px" height="500px" /></h1>
+			</div>
+		<script>
+			// 获取元素
+			const triggerBtn = document.getElementById('triggerBtn');
+			const targetBtn = document.getElementById('targetBtn');
+			const container = document.getElementById('container');
+			const targetElement = document.getElementById('targetElement');
+			const ww = document.getElementById('ww');
+			const targetElemenp = document.getElementById('targetElemenp');
+			const ee = document.getElementById('ee');
+			
+
+			targetBtn.onclick=function()
+			{
+					ww.style.display="none";
+					ee.style.display="block";
+			}
+			// 初始化容器尺寸（匹配按钮原始大小）
+			const initSize = () => {
+				const rect = targetBtn.getBoundingClientRect();
+				container.style.width = `${rect.width}px`;
+				container.style.height = `${rect.height}px`;
+			};
+			initSize(); // 页面加载时初始化
+
+			let currentScale = 1; // 初始缩放比例
+			// 点击触发按钮
+			triggerBtn.addEventListener('click', () => {
+				currentScale += 0.8; // 每次放大10%
+				// 应用缩放效果
+				targetBtn.style.transform = `scale(${currentScale})`;
+				// 更新容器尺寸
+				const rect = targetBtn.getBoundingClientRect();
+				container.style.width = `${rect.width}px`;
+				container.style.height = `${rect.height}px`;
+			}); // 初始化上边距值
+			let currentMargin = 0;
+
+			// 平滑动画函数
+			function animateMargin(targetElement, targetMargin) {
+				const startMargin = parseFloat(targetElement.style.marginBottom) || 0;
+				const duration = 1; // 动画时长（ms）
+				const startTime = performance.now();
+
+				function step(currentTime) {
+					const elapsedTime = currentTime - startTime;
+					const progress = Math.min(elapsedTime / duration, 1);
+					const newMargin = startMargin + (targetMargin - startMargin) * progress;
+					targetElement.style.marginBottom = `${newMargin}px`;
+
+					if (progress < 1) {
+						requestAnimationFrame(step);
+					}
+				}
+				requestAnimationFrame(step);
+			}
+			// 点击事件监听
+			triggerBtn.addEventListener('click', () => {
+				currentMargin += 15; // 每次点击增加10px
+				animateMargin(targetElement, currentMargin);
+			});
+			const button = document.getElementById("triggerBtn");
+			const sr = document.getElementById('sr');
+			const texts = [
+				"?你认真的吗",
+				"要不再想想?",
+				"不许选这个",
+				"我会很伤心的.....",
+				"):不行"
+			];
+			const images = [
+			  "./img/微信图片_20250227205036.png",
+			  "./img/微信图片_20250227205349.png",
+			  "./img/微信图片_20250227205541.png",
+			  "./img/微信图片_20250227205755.png"
+			];
+			let currentIndex1 = 0;
+			let currentIndex = 0;
+			button.addEventListener("click", function() {
+				this.textContent = texts[currentIndex];
+				if (currentIndex < texts.length - 1) {
+					currentIndex++; // 未到达最后，继续切换
+					this.textContent = texts[currentIndex];
+				}
+			});
+			document.getElementById("triggerBtn").addEventListener("click",()=>{
+				if (currentIndex1 < images.length - 1) {
+					currentIndex1++; // 未到达最后，继续切换
+					sr.src = images[currentIndex1];
+				}
+				  // currentIndex1 = (currentIndex1 + 1) % images.length; // 循环算法
+				  // sr.src = images[currentIndex1];
+			});
+		</script>
+	</body>
+</html>
